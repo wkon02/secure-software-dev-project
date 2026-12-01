@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      DJANGO_SECRET_KEY: "ci-only-test-key-not-used-in-production-123456789"
+      DJANGO_SECRET_KEY: "ci-only-test-secret-key-for-github-actions-not-production-1234567890"
       DJANGO_DEBUG: "True"
       DJANGO_ALLOWED_HOSTS: "localhost,127.0.0.1"
 
@@ -38,3 +38,4 @@ jobs:
 
       - name: Run automated tests
         run: python manage.py test banking
+
