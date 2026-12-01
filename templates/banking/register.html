@@ -1,6 +1,6 @@
 
 {% extends "base.html" %}
-
+{% load i18n %}
 {% block title %}Register | SecureBank{% endblock %}
 
 {% block content %}
@@ -14,7 +14,9 @@
     <form method="POST">
         {% csrf_token %}
 
-        {{ form.as_p }}
+        {% language 'en' %}
+		{{ form.as_p }}
+	{% endlanguage %}
 
         <button type="submit">Create Account</button>
     </form>
