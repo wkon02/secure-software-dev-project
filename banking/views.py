@@ -96,7 +96,7 @@ def register_view(request):
                     user = form.save()
                     Account.objects.create(user=user)
 
-                login(request, user)
+                login(request, user, backend="django.contrib.auth.backends.ModelBackend")
 
                 messages.success(
                     request,
