@@ -1,0 +1,103 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Profile | SecureBank{% endblock %}
+
+{% block content %}
+
+<div class="profile-container">
+
+    <h2>My Banking Profile</h2>
+
+    <div class="profile-card">
+
+        <h3>Personal Information</h3>
+
+        <p><strong>Username:</strong> {{ request.user.username }}</p>
+
+        <p><strong>Email:</strong> {{ request.user.email }}</p>
+
+        <p><strong>First Name:</strong> {{ request.user.first_name|default:"Not provided" }}</p>
+
+        <p><strong>Last Name:</strong> {{ request.user.last_name|default:"Not provided" }}</p>
+
+    </div>
+
+    <div class="profile-card">
+
+        <h3>Banking Information</h3>
+
+        <p><strong>Account Number:</strong> {{ account.account_number }}</p>
+
+        <p><strong>Account Balance:</strong> {{ account.balance|floatformat:2 }} zł</p>
+
+        <p><strong>Member Since:</strong> {{ account.created_at|date:"d M Y" }}</p>
+
+    </div>
+
+    <div class="profile-actions">
+
+        <a href="{% url 'edit_profile' %}" class="profile-button">
+            Edit My Profile
+        </a>
+
+        <a href="{% url 'change_password' %}" class="profile-button">
+            Change Password
+        </a>
+
+    </div>
+
+</div>
+
+<style>
+
+    .profile-container {
+        max-width: 700px;
+        margin: auto;
+    }
+
+    .profile-card {
+        background: white;
+        padding: 25px;
+        margin: 20px 0;
+        border-radius: 12px;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+    }
+
+    .profile-card h3 {
+        color: #102a43;
+    }
+
+    .profile-card p {
+        padding: 8px 0;
+        border-bottom: 1px solid #eee;
+    }
+
+    /* Profile action buttons */
+
+    .profile-actions {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        margin-top: 25px;
+        flex-wrap: wrap;
+    }
+
+    .profile-button {
+        display: inline-block;
+        padding: 12px 22px;
+        background-color: #102a43;
+        color: white !important;
+        text-decoration: none !important;
+        border-radius: 6px;
+        font-weight: bold;
+        transition: background-color 0.2s ease;
+    }
+
+    .profile-button:hover {
+        background-color: #247ba0;
+    }
+
+</style>
+
+{% endblock %}

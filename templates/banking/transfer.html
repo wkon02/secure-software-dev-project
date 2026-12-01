@@ -1,0 +1,64 @@
+
+{% extends "base.html" %}
+
+{% block title %}Transfer Money | SecureBank{% endblock %}
+
+{% block content %}
+
+<div class="transfer-container">
+
+    <h2>Transfer Money</h2>
+
+    <p>Send money to another SecureBank account.</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Review Transfer</button>
+    </form>
+
+    <a href="{% url 'dashboard' %}">Back to Dashboard</a>
+
+</div>
+
+<style>
+    .transfer-container {
+        max-width: 500px;
+        margin: 40px auto;
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .transfer-container h2 {
+        color: #102a43;
+    }
+
+    .transfer-container input {
+        width: 100%;
+        padding: 12px;
+        margin: 8px 0;
+        box-sizing: border-box;
+    }
+
+    .transfer-container button {
+        width: 100%;
+        padding: 13px;
+        background: #102a43;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    .transfer-container a {
+        display: inline-block;
+        margin-top: 20px;
+    }
+</style>
+
+{% endblock %}
+

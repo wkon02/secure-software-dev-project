@@ -1,0 +1,284 @@
+
+{% extends "base.html" %}
+
+{% block title %}Transaction History | SecureBank{% endblock %}
+
+{% block content %}
+
+<div class="transactions-container">
+
+    <div class="page-heading">
+        <h2>Transaction History</h2>
+        <p>Welcome, {{ request.user.username }}. Here is your banking activity.</p>
+    </div>
+
+    <!-- Account Summary -->
+    <div class="account-summary">
+        <div>
+            <p>Account Number</p>
+            <h3>{{ account.account_number }}</h3>
+        </div>
+
+        <div>
+            <p>Available Balance</p>
+            <h2>{{ account.balance|floatformat:2 }} zł </h2>
+        </div>
+    </div>
+
+    <!-- Transaction Table -->
+    <div class="history-section">
+
+        <h3>All Transactions</h3>
+
+        {% if transactions %}
+
+        <div class="table-wrapper">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Transaction Type</th>
+                        <th>Sender</th>
+                        <th>Recipient</th>
+                        <th>Description</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for transaction in transactions %}
+
+                    <tr>
+                        <td>
+                            {{ transaction.created_at|date:"d M Y, H:i" }}
+                        </td>
+
+                        <td>
+                            <span class="transaction-type
+                                {{ transaction.transaction_type }}">
+                                {{ transaction.get_transaction_type_display }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {% if transaction.sender %}
+                                {{ transaction.sender.user.username }}
+                            {% else %}
+                                External
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if transaction.recipient %}
+                                {{ transaction.recipient.user.username }}
+                            {% else %}
+                                External
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {{ transaction.description|default:"No description" }}
+                        </td>
+
+                        <td class="amount">
+                            {{ transaction.amount|floatformat:2 }} zł
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-state">
+            <h3>No Transactions Yet</h3>
+            <p>Your deposits, withdrawals and transfers will appear here.</p>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    <!-- Navigation -->
+    <div class="navigation-buttons">
+
+        <a href="{% url 'dashboard' %}" class="back-button">
+            Back to Dashboard
+        </a>
+
+        <a href="{% url 'transfer' %}" class="transfer-button">
+            Make a Transfer
+        </a>
+
+    </div>
+
+</div>
+
+
+<style>
+
+    .transactions-container {
+        max-width: 1100px;
+        margin: 30px auto;
+    }
+
+    .page-heading {
+        margin-bottom: 25px;
+    }
+
+    .page-heading h2 {
+        color: #102a43;
+        font-size: 28px;
+    }
+
+    .page-heading p {
+        color: #627d98;
+    }
+
+    .account-summary {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 20px;
+        background: linear-gradient(135deg, #102a43, #247ba0);
+        color: white;
+        padding: 25px;
+        border-radius: 12px;
+        margin-bottom: 30px;
+    }
+
+    .account-summary p {
+        color: #d9eaf5;
+        margin-bottom: 8px;
+    }
+
+    .account-summary h2,
+    .account-summary h3 {
+        margin: 0;
+    }
+
+    .history-section {
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+    }
+
+    .history-section h3 {
+        color: #102a43;
+        margin-top: 0;
+        margin-bottom: 20px;
+    }
+
+    .table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 750px;
+    }
+
+    th {
+        background: #f0f4f8;
+        color: #102a43;
+        padding: 14px;
+        text-align: left;
+        white-space: nowrap;
+    }
+
+    td {
+        padding: 14px;
+        border-bottom: 1px solid #e6eaf0;
+        color: #334e68;
+    }
+
+    tr:hover {
+        background: #f8fafc;
+    }
+
+    .transaction-type {
+        display: inline-block;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: bold;
+    }
+
+    .transaction-type.deposit {
+        background: #d8f3dc;
+        color: #1b4332;
+    }
+
+    .transaction-type.withdrawal {
+        background: #ffe5e5;
+        color: #b42318;
+    }
+
+    .transaction-type.transfer {
+        background: #dbeafe;
+        color: #1d4ed8;
+    }
+
+    .amount {
+        font-weight: bold;
+        white-space: nowrap;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 40px 20px;
+        color: #627d98;
+    }
+
+    .navigation-buttons {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-top: 25px;
+    }
+
+    .navigation-buttons a {
+        display: inline-block;
+        padding: 12px 20px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .back-button {
+        background: #e6edf5;
+        color: #102a43;
+    }
+
+    .transfer-button {
+        background: #102a43;
+        color: white;
+    }
+
+    @media(max-width: 600px) {
+        .account-summary {
+            flex-direction: column;
+        }
+
+        .history-section {
+            padding: 15px;
+        }
+
+        .navigation-buttons a {
+            width: 100%;
+            text-align: center;
+        }
+    }
+
+</style>
+
+{% endblock %}

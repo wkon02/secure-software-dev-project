@@ -1,0 +1,62 @@
+
+{% extends "base.html" %}
+
+{% block title %}Register | SecureBank{% endblock %}
+
+{% block content %}
+
+<div class="register-container">
+
+    <h2>Create Your SecureBank Account</h2>
+
+    <p>Join SecureBank and manage your finances securely.</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Create Account</button>
+    </form>
+
+    <p>
+        Already have an account?
+        <a href="{% url 'login' %}">Sign in</a>
+    </p>
+
+</div>
+
+<style>
+    .register-container {
+        max-width: 450px;
+        margin: 40px auto;
+        padding: 30px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .register-container h2 {
+        color: #102a43;
+        text-align: center;
+    }
+
+    .register-container input {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        box-sizing: border-box;
+    }
+
+    .register-container button {
+        width: 100%;
+        padding: 13px;
+        background: #102a43;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+</style>
+
+{% endblock %}

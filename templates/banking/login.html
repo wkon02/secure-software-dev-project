@@ -1,0 +1,49 @@
+
+{% extends "base.html" %}
+
+{% block title %}Login | SecureBank{% endblock %}
+
+{% block content %}
+
+<div class="login-container">
+
+    <h2>Welcome to SecureBank</h2>
+    <p>Please sign in to access your account.</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Login</button>
+    </form>
+
+</div>
+
+<style>
+    .login-container {
+        max-width: 400px;
+        margin: 40px auto;
+        padding: 30px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .login-container h2 {
+        color: #102a43;
+        text-align: center;
+    }
+
+    .login-container button {
+        width: 100%;
+        padding: 12px;
+        background: #102a43;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+</style>
+
+{% endblock %}

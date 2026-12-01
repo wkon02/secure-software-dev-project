@@ -1,0 +1,64 @@
+
+{% extends "base.html" %}
+
+{% block title %}Edit Profile | SecureBank{% endblock %}
+
+{% block content %}
+
+<div class="edit-profile-container">
+
+    <h2>Edit My Profile</h2>
+
+    <p>Update your personal information below.</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Save Changes</button>
+
+        <a href="{% url 'profile' %}">Cancel</a>
+    </form>
+
+</div>
+
+<style>
+    .edit-profile-container {
+        max-width: 550px;
+        margin: 40px auto;
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    }
+
+    .edit-profile-container h2 {
+        color: #102a43;
+    }
+
+    .edit-profile-container input {
+        width: 100%;
+        padding: 12px;
+        margin-top: 8px;
+        border: 1px solid #ccd6e0;
+        border-radius: 5px;
+    }
+
+    .edit-profile-container button {
+        background: #102a43;
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+        margin-top: 15px;
+    }
+
+    .edit-profile-container a {
+        margin-left: 15px;
+        color: #102a43;
+    }
+</style>
+
+{% endblock %}
