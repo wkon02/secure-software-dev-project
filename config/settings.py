@@ -224,6 +224,8 @@ INSTALLED_APPS = [
     "banking",
 ]
 
+if DEBUG:
+    INSTALLED_APPS += ["django_extensions"]
 
 # ============================================================
 # MIDDLEWARE
